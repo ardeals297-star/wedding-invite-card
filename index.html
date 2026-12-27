@@ -13,28 +13,64 @@
 </head>
 <body>
 
-  <!-- Shared decorative shapes (original SVG, drawn with simple ellipses) -->
+  <!-- Shared decorative art: original SVG drawn with paths and ellipses, no external images -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="bloom" viewBox="-50 -50 100 100">
-        <g fill="currentColor" fill-opacity=".55">
-          <ellipse cx="0" cy="-24" rx="12" ry="22"/>
-          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(60)"/>
-          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(120)"/>
-          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(180)"/>
-          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(240)"/>
-          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(300)"/>
+      <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#5e2f51" flood-opacity=".22"/>
+      </filter>
+      <path id="lf" d="M0,0 C9,-9 10,-27 0,-38 C-10,-27 -9,-9 0,0Z"/>
+      <path id="pt" d="M0,0 C-14,-9 -16,-31 0,-43 C16,-31 14,-9 0,0Z"/>
+      <path id="pet" d="M0,0 C6,-4 7,-12 0,-18 C-7,-12 -6,-4 0,0Z"/>
+      <g id="bloom">
+        <g fill="currentColor" fill-opacity=".38">
+          <use href="#pt"/>
+          <use href="#pt" transform="rotate(72)"/>
+          <use href="#pt" transform="rotate(144)"/>
+          <use href="#pt" transform="rotate(216)"/>
+          <use href="#pt" transform="rotate(288)"/>
         </g>
-        <g fill="currentColor" fill-opacity=".3" transform="rotate(30)">
-          <ellipse cx="0" cy="-41" rx="5" ry="8"/>
-          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(60)"/>
-          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(120)"/>
-          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(180)"/>
-          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(240)"/>
-          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(300)"/>
+        <g fill="currentColor" fill-opacity=".74" stroke="#fff" stroke-opacity=".35" stroke-width=".8">
+          <use href="#pt" transform="rotate(36)"/>
+          <use href="#pt" transform="rotate(108)"/>
+          <use href="#pt" transform="rotate(180)"/>
+          <use href="#pt" transform="rotate(252)"/>
+          <use href="#pt" transform="rotate(324)"/>
         </g>
-        <circle r="7" fill="#f8eccb" stroke="currentColor" stroke-width="1.5"/>
-      </symbol>
+        <circle r="10" fill="#f4e2b4" opacity=".9"/>
+        <circle r="5.5" fill="#d7b779"/>
+        <circle r="1.8" fill="#a88440"/>
+      </g>
+      <g id="corner" filter="url(#soft)">
+        <g fill="#a4b99a">
+          <use href="#lf" transform="translate(6 6) rotate(92) scale(1.9)"/>
+          <use href="#lf" transform="translate(6 6) rotate(128) scale(1.7)"/>
+          <use href="#lf" transform="translate(6 6) rotate(164) scale(1.6)"/>
+          <use href="#lf" transform="translate(6 6) rotate(58) scale(1.2)"/>
+          <use href="#lf" transform="translate(74 14) rotate(108) scale(1.1)"/>
+          <use href="#lf" transform="translate(16 80) rotate(150) scale(1.1)"/>
+        </g>
+        <path d="M6 6 C40 10 70 16 110 30 M6 6 C10 40 16 70 30 112" fill="none" stroke="#8ea382" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+        <use href="#bloom" transform="translate(44 44) rotate(14) scale(.82)" style="color:var(--accent)"/>
+        <use href="#bloom" transform="translate(118 30) rotate(-8) scale(.46)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(28 120) rotate(22) scale(.48)" style="color:var(--accent-light)"/>
+        <circle cx="84" cy="84" r="5" fill="#e8cf95"/>
+      </g>
+      <g id="base" filter="url(#soft)">
+        <g fill="#a4b99a">
+          <use href="#lf" transform="rotate(-22) scale(1.5)"/>
+          <use href="#lf" transform="rotate(30) scale(1.4)"/>
+          <use href="#lf" transform="rotate(98) scale(1.1)"/>
+        </g>
+        <use href="#bloom" transform="translate(6 -34) rotate(10) scale(.72)" style="color:var(--accent)"/>
+        <use href="#bloom" transform="translate(40 14) rotate(-14) scale(.42)" style="color:var(--accent-light)"/>
+      </g>
+      <g id="side" filter="url(#soft)" fill="#a4b99a">
+        <use href="#lf" transform="translate(-16 160) rotate(200) scale(.9)"/>
+        <use href="#lf" transform="translate(-16 160) rotate(160) scale(.9)"/>
+        <use href="#lf" transform="translate(-18 222) rotate(196) scale(.85)"/>
+        <use href="#lf" transform="translate(-18 222) rotate(164) scale(.85)"/>
+      </g>
       <symbol id="heart" viewBox="0 0 24 24">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
       </symbol>
@@ -45,6 +81,8 @@
   <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the invitation">
     <p class="cover-kicker">You are invited</p>
     <div class="cover-card">
+      <svg class="corner c-tl" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+      <svg class="corner c-br" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
       <div class="gift" aria-hidden="true">
         <div class="gift-box"></div>
         <div class="gift-lid"></div>
@@ -63,10 +101,21 @@
   </div>
 
   <main>
-    <!-- SCREEN 2: Names, date and venue -->
+    <!-- SCREEN 2: Names, date and venue, with soft petals falling -->
     <section class="screen reveal" id="reveal" aria-labelledby="names">
-      <svg class="flourish tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom" width="100" height="100"/></svg>
-      <svg class="flourish br" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom" width="100" height="100"/></svg>
+      <div class="petals deco" aria-hidden="true">
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:8%;--d:0s;--t:12s;--sway:16;--r0:20deg"><use href="#pet"/></svg>
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:22%;--d:2.2s;--t:14s;--sway:-22;--r0:-40deg"><use href="#pet"/></svg>
+        <svg class="fall gold" viewBox="-8 -20 16 22" style="--x:37%;--d:4.1s;--t:11s;--sway:14;--r0:70deg"><use href="#pet"/></svg>
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:52%;--d:1.2s;--t:13s;--sway:-18;--r0:-10deg"><use href="#pet"/></svg>
+        <svg class="fall gold" viewBox="-8 -20 16 22" style="--x:66%;--d:5.4s;--t:15s;--sway:20;--r0:45deg"><use href="#pet"/></svg>
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:79%;--d:3.0s;--t:12.5s;--sway:-14;--r0:-60deg"><use href="#pet"/></svg>
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:91%;--d:6.6s;--t:13.5s;--sway:12;--r0:30deg"><use href="#pet"/></svg>
+        <svg class="fall gold" viewBox="-8 -20 16 22" style="--x:30%;--d:7.8s;--t:16s;--sway:-12;--r0:-25deg"><use href="#pet"/></svg>
+        <svg class="fall" viewBox="-8 -20 16 22" style="--x:60%;--d:9.0s;--t:14s;--sway:10;--r0:55deg"><use href="#pet"/></svg>
+      </div>
+      <svg class="flourish tl deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+      <svg class="flourish br deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
       <p class="eyebrow" style="--d:.1s">Together with their families</p>
       <h1 class="names" id="names" style="--d:.25s">Your Names</h1>
       <div class="rule" style="--d:.45s" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#heart"/></svg><span></span></div>
@@ -75,30 +124,35 @@
       <p class="scroll-cue" style="--d:.9s">Scroll for more</p>
     </section>
 
-    <!-- SCREEN 3: Couple photo slot inside a decorative mandap arch -->
+    <!-- SCREEN 3: Couple photo inside a mandap arch. Florals frame the photo, never cover it. -->
     <section class="screen couple" id="couple" aria-label="Couple">
-      <div class="arch" style="--d:.1s">
-        <!-- Couple photo: set coverPhoto in config.js. Stays hidden if empty. -->
-        <img class="couple-photo" id="cover-photo" alt="Couple photo" hidden>
-        <div class="arch-art" aria-hidden="true">
-          <div class="canopy"></div>
-          <div class="pillar pillar-l"></div>
-          <div class="pillar pillar-r"></div>
-          <svg class="arch-bloom" viewBox="0 0 100 100"><use href="#bloom" width="100" height="100"/></svg>
-          <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span>
-          <span class="petal p4"></span><span class="petal p5"></span>
+      <div class="arch-wrap" style="--d:.1s">
+        <div class="arch">
+          <!-- Couple photo: set coverPhoto in config.js. Stays hidden if empty. -->
+          <img class="couple-photo" id="cover-photo" alt="Couple photo" hidden>
         </div>
+        <svg class="arch-art" viewBox="-30 -30 360 460" aria-hidden="true" focusable="false">
+          <use href="#side"/>
+          <use href="#side" transform="translate(300 0) scale(-1 1)"/>
+          <!-- ARCH GARLAND -->
+<path d="M -13.5 109.6 A 166 152 0 0 1 313.5 109.6" fill="none" stroke="#8ea382" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<g class="leaves" fill="#a4b99a"><use href="#lf" transform="translate(-12.4 104.4) rotate(55.1) scale(0.9)"/><use href="#lf" transform="translate(-12.4 104.4) rotate(-28.9) scale(0.9)"/><use href="#lf" transform="translate(-1.6 74.2) rotate(67.9) scale(0.9)"/><use href="#lf" transform="translate(-1.6 74.2) rotate(-16.1) scale(0.9)"/><use href="#lf" transform="translate(15.7 46.7) rotate(80.4) scale(0.9)"/><use href="#lf" transform="translate(15.7 46.7) rotate(-3.6) scale(0.9)"/><use href="#lf" transform="translate(38.9 23) rotate(92.5) scale(0.9)"/><use href="#lf" transform="translate(38.9 23) rotate(8.5) scale(0.9)"/><use href="#lf" transform="translate(67 4.4) rotate(104.1) scale(1)"/><use href="#lf" transform="translate(67 4.4) rotate(20.1) scale(1)"/><use href="#lf" transform="translate(98.7 -8.6) rotate(115.4) scale(1)"/><use href="#lf" transform="translate(98.7 -8.6) rotate(31.4) scale(1)"/><use href="#lf" transform="translate(132.6 -15.2) rotate(126.5) scale(1)"/><use href="#lf" transform="translate(132.6 -15.2) rotate(42.5) scale(1)"/><use href="#lf" transform="translate(167.4 -15.2) rotate(137.5) scale(1)"/><use href="#lf" transform="translate(167.4 -15.2) rotate(53.5) scale(1)"/><use href="#lf" transform="translate(201.3 -8.6) rotate(148.6) scale(1)"/><use href="#lf" transform="translate(201.3 -8.6) rotate(64.6) scale(1)"/><use href="#lf" transform="translate(233 4.4) rotate(159.9) scale(1)"/><use href="#lf" transform="translate(233 4.4) rotate(75.9) scale(1)"/><use href="#lf" transform="translate(261.1 23) rotate(171.5) scale(0.9)"/><use href="#lf" transform="translate(261.1 23) rotate(87.5) scale(0.9)"/><use href="#lf" transform="translate(284.3 46.7) rotate(183.6) scale(0.9)"/><use href="#lf" transform="translate(284.3 46.7) rotate(99.6) scale(0.9)"/><use href="#lf" transform="translate(301.6 74.2) rotate(196.1) scale(0.9)"/><use href="#lf" transform="translate(301.6 74.2) rotate(112.1) scale(0.9)"/><use href="#lf" transform="translate(312.4 104.4) rotate(208.9) scale(0.9)"/><use href="#lf" transform="translate(312.4 104.4) rotate(124.9) scale(0.9)"/></g>
+<g class="blooms"><use href="#bloom" transform="translate(150 -20) rotate(8) scale(0.8)"/><use href="#bloom" transform="translate(16 40) rotate(-10) scale(0.5)"/><use href="#bloom" transform="translate(284 40) rotate(12) scale(0.5)"/><use href="#bloom" transform="translate(-13.4 93) rotate(0) scale(0.3)"/><use href="#bloom" transform="translate(313.4 93) rotate(0) scale(0.3)"/></g>
+          <use href="#base" transform="translate(14 340)"/>
+          <use href="#base" transform="translate(286 340) scale(-1 1)"/>
+        </svg>
       </div>
     </section>
 
     <!-- SCREEN 4: "Our invitation" unlock -->
     <section class="screen unlock" id="our-invitation" aria-labelledby="inv-title">
+      <svg class="flourish tr deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
       <h2 class="title" id="inv-title" style="--d:.1s">Our invitation</h2>
       <p class="sub" style="--d:.2s">Save the date</p>
       <div class="seal-wrap" style="--d:.3s">
         <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="invite-body">
           <svg class="seal-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
-          <span>Tap to unlock</span>
+          <span class="seal-label">Tap to unlock</span>
         </button>
       </div>
       <div class="invite-body" id="invite-body" hidden>
@@ -114,6 +168,7 @@
 
     <!-- SCREEN 5: Save the date calendar -->
     <section class="screen save" id="save-the-date" aria-labelledby="save-title">
+      <svg class="flourish bl deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
       <h2 class="title" id="save-title">Save the Date</h2>
       <div class="calendar" id="calendar"></div>
       <p class="save-names" id="save-names"></p>
