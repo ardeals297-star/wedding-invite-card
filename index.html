@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding Invitation</title>
+  <meta name="description" content="Animated digital wedding invitation with save-the-date calendar.">
+  <meta name="theme-color" content="#f7ecf3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shared decorative shapes (original SVG, drawn with simple ellipses) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bloom" viewBox="-50 -50 100 100">
+        <g fill="currentColor" fill-opacity=".55">
+          <ellipse cx="0" cy="-24" rx="12" ry="22"/>
+          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-24" rx="12" ry="22" transform="rotate(300)"/>
+        </g>
+        <g fill="currentColor" fill-opacity=".3" transform="rotate(30)">
+          <ellipse cx="0" cy="-41" rx="5" ry="8"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="8" transform="rotate(300)"/>
+        </g>
+        <circle r="7" fill="#f8eccb" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- SCREEN 1: Cover with ribbon. Tap, click, or scroll to open. -->
+  <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the invitation">
+    <p class="cover-kicker">You are invited</p>
+    <div class="cover-card">
+      <div class="gift" aria-hidden="true">
+        <div class="gift-box"></div>
+        <div class="gift-lid"></div>
+        <div class="ribbon ribbon-v"></div>
+        <div class="ribbon ribbon-h"></div>
+        <div class="bow">
+          <span class="loop loop-l"></span>
+          <span class="loop loop-r"></span>
+          <span class="tail tail-l"></span>
+          <span class="tail tail-r"></span>
+          <span class="knot"></span>
+        </div>
+      </div>
+    </div>
+    <p class="cover-hint">Tap the ribbon to open</p>
+  </div>
+
+  <main>
+    <!-- SCREEN 2: Names, date and venue -->
+    <section class="screen reveal" id="reveal" aria-labelledby="names">
+      <svg class="flourish tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom" width="100" height="100"/></svg>
+      <svg class="flourish br" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom" width="100" height="100"/></svg>
+      <p class="eyebrow" style="--d:.1s">Together with their families</p>
+      <h1 class="names" id="names" style="--d:.25s">Your Names</h1>
+      <div class="rule" style="--d:.45s" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#heart"/></svg><span></span></div>
+      <p class="date-line" id="date-line" style="--d:.55s"></p>
+      <p class="venue-line" id="venue-line" style="--d:.65s"></p>
+      <p class="scroll-cue" style="--d:.9s">Scroll for more</p>
+    </section>
+
+    <!-- SCREEN 3: Couple photo slot inside a decorative mandap arch -->
+    <section class="screen couple" id="couple" aria-label="Couple">
+      <div class="arch" style="--d:.1s">
+        <!-- Couple photo: set coverPhoto in config.js. Stays hidden if empty. -->
+        <img class="couple-photo" id="cover-photo" alt="Couple photo" hidden>
+        <div class="arch-art" aria-hidden="true">
+          <div class="canopy"></div>
+          <div class="pillar pillar-l"></div>
+          <div class="pillar pillar-r"></div>
+          <svg class="arch-bloom" viewBox="0 0 100 100"><use href="#bloom" width="100" height="100"/></svg>
+          <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span>
+          <span class="petal p4"></span><span class="petal p5"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: "Our invitation" unlock -->
+    <section class="screen unlock" id="our-invitation" aria-labelledby="inv-title">
+      <h2 class="title" id="inv-title" style="--d:.1s">Our invitation</h2>
+      <p class="sub" style="--d:.2s">Save the date</p>
+      <div class="seal-wrap" style="--d:.3s">
+        <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="invite-body">
+          <svg class="seal-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+          <span>Tap to unlock</span>
+        </button>
+      </div>
+      <div class="invite-body" id="invite-body" hidden>
+        <p class="invite-text" id="invitation-text"></p>
+        <dl class="details">
+          <div><dt>When</dt><dd id="when-line"></dd></div>
+          <div><dt>Time</dt><dd id="time-line"></dd></div>
+          <div><dt>Where</dt><dd id="where-line"></dd></div>
+        </dl>
+        <p class="rsvp" id="rsvp-line"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Save the date calendar -->
+    <section class="screen save" id="save-the-date" aria-labelledby="save-title">
+      <h2 class="title" id="save-title">Save the Date</h2>
+      <div class="calendar" id="calendar"></div>
+      <p class="save-names" id="save-names"></p>
+    </section>
+
+    <footer class="foot">With love, <span id="foot-names"></span></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
