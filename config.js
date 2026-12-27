@@ -17,7 +17,7 @@ window.INVITE_CONFIG = {
 
   // Dulhe aur dulhan ke naam. "&" ka istemaal karein.
   // EXAMPLE: "Aarav & Diya"  -> apne naam likhiye
-  coupleNames: "Aarav & Diya",
+  coupleNames: "Sahil & Naziya",
 
   // Shaadi ki date (YYYY-MM-DD). Calendar isi date ko highlight karega.
   weddingDate: "2027-01-10",
