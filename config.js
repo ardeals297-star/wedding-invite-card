@@ -1,0 +1,47 @@
+/* =====================================================================
+   CONFIG: YAHAN SE SAARI DETAILS BADLEIN  /  EDIT ALL YOUR DETAILS HERE
+   =====================================================================
+   Sirf is file ko badlein. Animation wala code (index.html, styles.css,
+   app.js) ko chhune ki zaroorat nahi.
+
+   Rules (niyam):
+   - Text ko hamesha quotes " " ke andar rakhiye.
+   - Har line ke end mein comma (,) rakhiye, sirf aakhri line mein nahi.
+   - Date hamesha is format mein: YYYY-MM-DD  (saal-mahina-din)
+     Example: 18 April 2027 = "2027-04-18"
+   - coverPhoto khaali rakhein ("") to decorative arch dikhega.
+     Photo dalni ho to pehle photo repo mein upload karein (README dekhein).
+   ===================================================================== */
+
+window.INVITE_CONFIG = {
+
+  // Dulhe aur dulhan ke naam. "&" ka istemaal karein.
+  // EXAMPLE: "Aarav & Diya"  -> apne naam likhiye
+  coupleNames: "Aarav & Diya",
+
+  // Shaadi ki date (YYYY-MM-DD). Calendar isi date ko highlight karega.
+  weddingDate: "2027-04-18",
+
+  // Time, jaise "7:00 PM onwards" ya "Baraat 11:00 AM"
+  time: "7:00 PM onwards",
+
+  // Venue (jagah ka naam)
+  venue: "The Grand Garden Banquet",
+
+  // Venue ka address (chhota rakhein)
+  venueAddress: "Sector 12, Your City",
+
+  // RSVP ki line: kab tak aur kis number par
+  rsvpLine: "Kindly RSVP by 15 March 2027  |  Aarav: +00 00000 00000",
+
+  // Invitation ka message (2-3 lines)
+  invitationText: "Together with our families, we joyfully invite you to celebrate our wedding. Your presence would make our day complete.",
+
+  // Couple ki photo (optional). Khaali ("") chhodein to design dikhega.
+  // Photo repo mein upload karke naam likhein, jaise "couple.jpg"
+  coverPhoto: "",
+
+  // Main rang (hex code). Example: "#8e4f7c" (mauve), "#b5496b" (rose),
+  // "#7a4e2d" (gold-brown). Website ke buttons aur lines isi rang mein honge.
+  accentColor: "#8e4f7c"
+};
