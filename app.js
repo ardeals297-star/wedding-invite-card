@@ -223,12 +223,21 @@
   var seal = $('seal');
   var body = $('invite-body');
 
+  var sealUnlocked = false;
+
   seal.addEventListener('click', function () {
+    if (sealUnlocked) return;
+    sealUnlocked = true;
     seal.setAttribute('aria-expanded', 'true');
-    seal.classList.add('is-open');
-    setTimeout(function () { seal.parentNode.hidden = true; }, 500);
-    body.hidden = false;
-    body.setAttribute('tabindex', '-1');
-    body.focus({ preventScroll: true });
+    // Wax cracks first (short shake), then the seal fades and the text opens
+    seal.classList.add('breaking');
+    setTimeout(function () {
+      seal.classList.remove('breaking');
+      seal.classList.add('is-open');
+      setTimeout(function () { seal.parentNode.hidden = true; }, 500);
+      body.hidden = false;
+      body.setAttribute('tabindex', '-1');
+      body.focus({ preventScroll: true });
+    }, 420);
   });
 })();
