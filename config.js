@@ -20,7 +20,7 @@ window.INVITE_CONFIG = {
   coupleNames: "Aarav & Diya",
 
   // Shaadi ki date (YYYY-MM-DD). Calendar isi date ko highlight karega.
-  weddingDate: "2027-04-18",
+  weddingDate: "2027-01-10",
 
   // Time, jaise "7:00 PM onwards" ya "Baraat 11:00 AM"
   time: "7:00 PM onwards",
@@ -39,7 +39,7 @@ window.INVITE_CONFIG = {
 
   // Couple ki photo (optional). Khaali ("") chhodein to design dikhega.
   // Photo repo mein upload karke naam likhein, jaise "couple.jpg"
-  coverPhoto: "",
+  coverPhoto: "assets/images/couple.jpg",
 
   // Main rang (hex code). Example: "#8e4f7c" (mauve), "#b5496b" (rose),
   // "#7a4e2d" (gold-brown). Website ke buttons aur lines isi rang mein honge.
