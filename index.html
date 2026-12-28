@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7ecf3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -71,30 +71,39 @@
         <use href="#lf" transform="translate(-18 222) rotate(196) scale(.85)"/>
         <use href="#lf" transform="translate(-18 222) rotate(164) scale(.85)"/>
       </g>
-      <!-- Vine for the door panels: a stem with leaves and blooms (same shapes as the rest of the page) -->
-      <g id="vine-art">
-        <path d="M0 -292 C 9 -210, -9 -110, 0 0 C 9 110, -9 210, 0 292" fill="none" stroke="#8ea382" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
-        <g fill="#a4b99a">
-          <use href="#lf" transform="translate(0 -236) rotate(52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -236) rotate(-52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -170) rotate(58) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -170) rotate(-58) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -104) rotate(55) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -104) rotate(-55) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -40) rotate(52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 -40) rotate(-52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 40) rotate(52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 40) rotate(-52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 104) rotate(55) scale(.8)"/>
-          <use href="#lf" transform="translate(0 104) rotate(-55) scale(.8)"/>
-          <use href="#lf" transform="translate(0 170) rotate(58) scale(.8)"/>
-          <use href="#lf" transform="translate(0 170) rotate(-58) scale(.8)"/>
-          <use href="#lf" transform="translate(0 236) rotate(52) scale(.8)"/>
-          <use href="#lf" transform="translate(0 236) rotate(-52) scale(.8)"/>
+      <!-- Nikah card flowers: pink and white blooms with pearl centres (original shapes) -->
+      <radialGradient id="nk-pink" cx="50%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#f8e3e7"/>
+        <stop offset=".55" stop-color="#e3a9b5"/>
+        <stop offset="1" stop-color="#c47c8e"/>
+      </radialGradient>
+      <radialGradient id="nk-white" cx="50%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".7" stop-color="#f6eee0"/>
+        <stop offset="1" stop-color="#e0d0b5"/>
+      </radialGradient>
+      <path id="nk-petal" d="M0 0 C26 -18 30 -74 0 -96 C-30 -74 -26 -18 0 0Z"/>
+      <g id="nk-pink-flower">
+        <use href="#nk-petal" fill="url(#nk-pink)" stroke="#b56d7d" stroke-width="1.2"/>
+        <use href="#nk-petal" fill="url(#nk-pink)" stroke="#b56d7d" stroke-width="1.2" transform="rotate(72)"/>
+        <use href="#nk-petal" fill="url(#nk-pink)" stroke="#b56d7d" stroke-width="1.2" transform="rotate(144)"/>
+        <use href="#nk-petal" fill="url(#nk-pink)" stroke="#b56d7d" stroke-width="1.2" transform="rotate(216)"/>
+        <use href="#nk-petal" fill="url(#nk-pink)" stroke="#b56d7d" stroke-width="1.2" transform="rotate(288)"/>
+        <circle r="17" fill="#8e4a5b"/>
+        <circle r="10" fill="#b77887"/>
+        <circle r="3" fill="#6b2f40"/>
+      </g>
+      <g id="nk-white-flower">
+        <use href="#nk-petal" fill="url(#nk-white)" stroke="#d2bd9a" stroke-width="1.2"/>
+        <use href="#nk-petal" fill="url(#nk-white)" stroke="#d2bd9a" stroke-width="1.2" transform="rotate(72)"/>
+        <use href="#nk-petal" fill="url(#nk-white)" stroke="#d2bd9a" stroke-width="1.2" transform="rotate(144)"/>
+        <use href="#nk-petal" fill="url(#nk-white)" stroke="#d2bd9a" stroke-width="1.2" transform="rotate(216)"/>
+        <use href="#nk-petal" fill="url(#nk-white)" stroke="#d2bd9a" stroke-width="1.2" transform="rotate(288)"/>
+        <circle r="19" fill="#f4ead6" stroke="#cdb489" stroke-width="1"/>
+        <g fill="#fffaf0" stroke="#c7a86c" stroke-width=".8">
+          <circle cx="11" cy="0" r="3.2"/><circle cx="7.8" cy="7.8" r="3.2"/><circle cx="0" cy="11" r="3.2"/><circle cx="-7.8" cy="7.8" r="3.2"/><circle cx="-11" cy="0" r="3.2"/><circle cx="-7.8" cy="-7.8" r="3.2"/><circle cx="0" cy="-11" r="3.2"/><circle cx="7.8" cy="-7.8" r="3.2"/>
+          <circle r="3.6"/>
         </g>
-        <use href="#bloom" transform="translate(0 -292) scale(.38)" style="color:var(--accent-light)"/>
-        <use href="#bloom" transform="translate(0 292) scale(.38)" style="color:var(--accent-light)"/>
-        <use href="#bloom" transform="translate(0 0) scale(.34)" style="color:var(--gold)"/>
       </g>
       <symbol id="heart" viewBox="0 0 24 24">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -102,55 +111,20 @@
     </defs>
   </svg>
 
-  <!-- SCREEN 0: Double doors with a ribbon and wax seal. Opens first, then the cover below. -->
-  <div class="doors-intro" id="doors-intro" role="button" tabindex="0" aria-label="Open the invitation doors">
-    <div class="doors-stage">
-      <!-- Plain card behind the doors: monogram and date -->
-      <div class="door-card" aria-hidden="true">
-        <svg class="door-card-corner tl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <svg class="door-card-corner br" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <p class="door-card-kicker">Save the date</p>
-        <p class="door-monogram" id="door-mono-card">S &amp; N</p>
-        <p class="door-date" id="door-date">10 &middot; 01 &middot; 27</p>
+  <!-- OPENING: the reference door design, shown first on load. Monogram and date are filled from config.js. -->
+  <div class="doors-intro" id="doors-intro">
+    <div class="scene" id="scene" role="button" tabindex="0" aria-label="Open the invitation">
+      <div class="fabric"></div><div class="frame"></div>
+      <div class="corners"><span class="corner tl">&#10087;</span><span class="corner tr">&#10087;</span><span class="corner bl">&#10087;</span><span class="corner br">&#10087;</span></div>
+      <div class="invite">
+        <div class="inner"><div class="innerText"><div style="font-size:25px">&#10087;</div><div class="monogram" data-monogram></div><div class="date" data-intro-date></div><div style="font-size:23px;margin-top:12px">&#10087;</div></div></div>
+        <div class="door left"><div class="vine"></div><div class="floral">&#10047;<br>&#10048;<br>&#10023;<br>&#10049;<br>&#10047;<br>&#10048;<br>&#10023;</div></div>
+        <div class="door right"><div class="vine" style="left:auto;right:17%"></div><div class="floral">&#10023;<br>&#10048;<br>&#10047;<br>&#10049;<br>&#10023;<br>&#10048;<br>&#10047;</div></div>
+        <div class="bow"><i class="loop a"></i><i class="loop b"></i><i class="knot"></i><i class="tail a"></i><i class="tail b"></i></div>
+        <div class="seal" data-monogram></div>
       </div>
-
-      <!-- Two doors: each swings open from its outer edge -->
-      <div class="door door-left" aria-hidden="true">
-        <svg class="door-vine" viewBox="-20 -300 40 600" focusable="false"><use href="#vine-art"/></svg>
-        <svg class="door-corner tl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <svg class="door-corner bl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <div class="door-band"></div>
-      </div>
-      <div class="door door-right" aria-hidden="true">
-        <svg class="door-vine" viewBox="-20 -300 40 600" focusable="false"><use href="#vine-art"/></svg>
-        <svg class="door-corner tr" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <svg class="door-corner br" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
-        <div class="door-band"></div>
-      </div>
-
-      <!-- Closed state: ribbon bow with a wax seal monogram in the centre -->
-      <div class="door-seal" aria-hidden="true">
-        <svg class="door-bow" viewBox="0 0 220 220" focusable="false">
-          <defs>
-            <linearGradient id="door-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f6e2a8"/>
-              <stop offset=".5" stop-color="#d7b779"/>
-              <stop offset="1" stop-color="#a88440"/>
-            </linearGradient>
-          </defs>
-          <g fill="url(#door-gold)" stroke="#a88440" stroke-width="1.2" stroke-linejoin="round">
-            <path d="M108 112 C86 62 22 52 26 90 C30 124 86 122 108 112 Z"/>
-            <path d="M112 112 C134 62 198 52 194 90 C190 124 134 122 112 112 Z"/>
-            <path d="M104 118 L76 214 L90 208 L100 184 L110 124 Z"/>
-            <path d="M116 118 L144 214 L130 208 L120 184 L110 124 Z"/>
-          </g>
-        </svg>
-        <div class="door-wax">
-          <span class="door-wax-mono" id="door-mono-seal">S&amp;N</span>
-        </div>
-      </div>
+      <div class="tap" id="tap">TAP TO OPEN</div>
     </div>
-    <p class="door-hint" id="door-hint">Tap to open</p>
   </div>
 
   <!-- SCREEN 1: Cover with ribbon. Tap, click, or scroll to open. -->
@@ -198,6 +172,42 @@
       <p class="date-line" id="date-line" style="--d:.55s"></p>
       <p class="venue-line" id="venue-line" style="--d:.65s"></p>
       <p class="scroll-cue" style="--d:.9s">Scroll for more</p>
+    </section>
+
+    <!-- SCREEN 2B: Nikah card. Floral card, Arabic verse, names and date from config.js, real couple photo. -->
+    <section class="screen nikah" id="nikah" aria-label="Nikah invitation card">
+      <div class="nk-card">
+        <div class="nk-frame" aria-hidden="true"></div>
+        <svg class="nk-floral tl" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-white-flower" transform="translate(60 60) scale(.62)"/>
+          <use href="#nk-pink-flower" transform="translate(170 52) rotate(18) scale(.55)"/>
+          <use href="#nk-white-flower" transform="translate(24 138) scale(.32)"/>
+        </svg>
+        <svg class="nk-floral bl" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-pink-flower" transform="translate(78 92) rotate(-12) scale(.66)"/>
+          <use href="#nk-pink-flower" transform="translate(44 196) rotate(30) scale(.4)"/>
+          <use href="#nk-white-flower" transform="translate(190 202) scale(.44)"/>
+          <use href="#nk-pink-flower" transform="translate(170 118) rotate(10) scale(.26)"/>
+        </svg>
+        <p class="nk-arabic nk-bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <div class="nk-divider" aria-hidden="true"><span></span><i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg><i></i><span></span></div>
+        <p class="nk-arabic nk-verse" lang="ar" dir="rtl">وَخَلَقْنَٰكُمْ أَزْوَٰجًۭا</p>
+        <div class="nk-divider" aria-hidden="true"><span></span><i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg><i></i><span></span></div>
+        <p class="nk-translation">&ldquo;And We created you in pairs&rdquo;</p>
+        <p class="nk-ref">(Qur&rsquo;an 78:8)</p>
+        <div class="nk-divider" aria-hidden="true"><span></span><i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg><i></i><span></span></div>
+        <h2 class="nk-names" id="nk-names"></h2>
+        <div class="nk-divider" aria-hidden="true"><span></span><i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg><i></i><span></span></div>
+        <div class="nk-bottom">
+          <div class="nk-text">
+            <p class="nk-blessing">May Allah bless your union with love, barakah and endless happiness. Ameen.</p>
+            <p class="nk-date" id="nk-date"></p>
+          </div>
+          <div class="nk-photo" id="nk-photo-wrap">
+            <img id="nk-photo" alt="Couple photo">
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SCREEN 3: Couple photo inside a mandap arch. Florals frame the photo, never cover it. -->
