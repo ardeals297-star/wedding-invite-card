@@ -71,11 +71,87 @@
         <use href="#lf" transform="translate(-18 222) rotate(196) scale(.85)"/>
         <use href="#lf" transform="translate(-18 222) rotate(164) scale(.85)"/>
       </g>
+      <!-- Vine for the door panels: a stem with leaves and blooms (same shapes as the rest of the page) -->
+      <g id="vine-art">
+        <path d="M0 -292 C 9 -210, -9 -110, 0 0 C 9 110, -9 210, 0 292" fill="none" stroke="#8ea382" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+        <g fill="#a4b99a">
+          <use href="#lf" transform="translate(0 -236) rotate(52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -236) rotate(-52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -170) rotate(58) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -170) rotate(-58) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -104) rotate(55) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -104) rotate(-55) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -40) rotate(52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 -40) rotate(-52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 40) rotate(52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 40) rotate(-52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 104) rotate(55) scale(.8)"/>
+          <use href="#lf" transform="translate(0 104) rotate(-55) scale(.8)"/>
+          <use href="#lf" transform="translate(0 170) rotate(58) scale(.8)"/>
+          <use href="#lf" transform="translate(0 170) rotate(-58) scale(.8)"/>
+          <use href="#lf" transform="translate(0 236) rotate(52) scale(.8)"/>
+          <use href="#lf" transform="translate(0 236) rotate(-52) scale(.8)"/>
+        </g>
+        <use href="#bloom" transform="translate(0 -292) scale(.38)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(0 292) scale(.38)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(0 0) scale(.34)" style="color:var(--gold)"/>
+      </g>
       <symbol id="heart" viewBox="0 0 24 24">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
       </symbol>
     </defs>
   </svg>
+
+  <!-- SCREEN 0: Double doors with a ribbon and wax seal. Opens first, then the cover below. -->
+  <div class="doors-intro" id="doors-intro" role="button" tabindex="0" aria-label="Open the invitation doors">
+    <div class="doors-stage">
+      <!-- Plain card behind the doors: monogram and date -->
+      <div class="door-card" aria-hidden="true">
+        <svg class="door-card-corner tl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <svg class="door-card-corner br" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <p class="door-card-kicker">Save the date</p>
+        <p class="door-monogram" id="door-mono-card">S &amp; N</p>
+        <p class="door-date" id="door-date">10 &middot; 01 &middot; 27</p>
+      </div>
+
+      <!-- Two doors: each swings open from its outer edge -->
+      <div class="door door-left" aria-hidden="true">
+        <svg class="door-vine" viewBox="-20 -300 40 600" focusable="false"><use href="#vine-art"/></svg>
+        <svg class="door-corner tl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <svg class="door-corner bl" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <div class="door-band"></div>
+      </div>
+      <div class="door door-right" aria-hidden="true">
+        <svg class="door-vine" viewBox="-20 -300 40 600" focusable="false"><use href="#vine-art"/></svg>
+        <svg class="door-corner tr" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <svg class="door-corner br" viewBox="0 0 200 200" focusable="false"><use href="#corner"/></svg>
+        <div class="door-band"></div>
+      </div>
+
+      <!-- Closed state: ribbon bow with a wax seal monogram in the centre -->
+      <div class="door-seal" aria-hidden="true">
+        <svg class="door-bow" viewBox="0 0 220 220" focusable="false">
+          <defs>
+            <linearGradient id="door-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6e2a8"/>
+              <stop offset=".5" stop-color="#d7b779"/>
+              <stop offset="1" stop-color="#a88440"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#door-gold)" stroke="#a88440" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M108 112 C86 62 22 52 26 90 C30 124 86 122 108 112 Z"/>
+            <path d="M112 112 C134 62 198 52 194 90 C190 124 134 122 112 112 Z"/>
+            <path d="M104 118 L76 214 L90 208 L100 184 L110 124 Z"/>
+            <path d="M116 118 L144 214 L130 208 L120 184 L110 124 Z"/>
+          </g>
+        </svg>
+        <div class="door-wax">
+          <span class="door-wax-mono" id="door-mono-seal">S&amp;N</span>
+        </div>
+      </div>
+    </div>
+    <p class="door-hint" id="door-hint">Tap to open</p>
+  </div>
 
   <!-- SCREEN 1: Cover with ribbon. Tap, click, or scroll to open. -->
   <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the invitation">
