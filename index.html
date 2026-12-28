@@ -155,7 +155,7 @@
     <div class="curtain-valance" aria-hidden="true"></div>
     <div class="curtain-panel left" aria-hidden="true"></div>
     <div class="curtain-panel right" aria-hidden="true"></div>
-    <div class="curtain-pull" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div>
+    <div class="curtain-pull" aria-hidden="true"><svg viewBox="-40 -40 80 80"><use href="#nk-pink-flower" transform="translate(-17 3) rotate(-16) scale(.17)"/><use href="#nk-white-flower" transform="translate(17 3) rotate(12) scale(.17)"/></svg></div>
     <p class="curtain-hint" aria-hidden="true">Tap to open</p>
   </div>
 
@@ -241,12 +241,33 @@
 
     <!-- SCREEN 4: "Our invitation" unlock -->
     <section class="screen unlock" id="our-invitation" aria-labelledby="inv-title">
-      <svg class="flourish tr deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
-      <h2 class="title" id="inv-title" style="--d:.1s">Our invitation</h2>
+      <svg class="arch-hero" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ah-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf8"/>
+            <stop offset="1" stop-color="#f1d9d6"/>
+          </linearGradient>
+        </defs>
+        <path d="M46 296 V132 C46 74 96 52 124 30 C136 20 144 14 150 8 C156 14 164 20 176 30 C204 52 254 74 254 132 V296 Z" fill="url(#ah-fill)" stroke="#8c1f2e" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M60 296 V134 C60 84 104 62 130 38 C138 30 144 24 150 18 C156 24 162 30 170 38 C196 62 240 84 240 134 V296" fill="none" stroke="#b8485a" stroke-width="1" stroke-dasharray="3 4" opacity=".75"/>
+        <rect x="34" y="146" width="16" height="138" fill="#f6e7e2" stroke="#8c1f2e" stroke-width="1.6"/>
+        <rect x="250" y="146" width="16" height="138" fill="#f6e7e2" stroke="#8c1f2e" stroke-width="1.6"/>
+        <rect x="29" y="138" width="26" height="10" rx="2" fill="#8c1f2e"/>
+        <rect x="245" y="138" width="26" height="10" rx="2" fill="#8c1f2e"/>
+        <path d="M22 296 H278" stroke="#8c1f2e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M44 128 Q150 206 256 128" fill="none" stroke="#b8485a" stroke-width="2.2" stroke-linecap="round"/>
+        <use href="#bloom" transform="translate(150 22) scale(.44)" style="color:var(--accent)"/>
+        <use href="#bloom" transform="translate(86 74) rotate(-12) scale(.3)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(214 74) rotate(12) scale(.3)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(92 166) scale(.24)" style="color:var(--accent-light)"/>
+        <use href="#bloom" transform="translate(150 186) scale(.28)" style="color:var(--accent)"/>
+        <use href="#bloom" transform="translate(208 166) scale(.24)" style="color:var(--accent-light)"/>
+      </svg>
+      <h2 class="title inv-title" id="inv-title" style="--d:.1s">Our Invitation</h2>
       <p class="sub" style="--d:.2s">Save the date</p>
-      <div class="seal-wrap" style="--d:.3s">
+      <div class="seal-wrap inv-panel" style="--d:.3s">
         <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="invite-body">
-          <svg class="seal-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+          <svg class="seal-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5.5" y="10" width="13" height="11.5" rx="2"/></svg>
           <span class="seal-label">Tap to unlock</span>
         </button>
       </div>
@@ -300,6 +321,14 @@
           <use href="#nk-pink-flower" transform="translate(180 46) rotate(18) scale(.4)"/>
         </svg>
         <svg class="mem-floral br" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-pink-flower" transform="translate(176 180) rotate(-10) scale(.5)"/>
+          <use href="#nk-white-flower" transform="translate(56 196) scale(.34)"/>
+        </svg>
+        <svg class="mem-floral tr" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-white-flower" transform="translate(64 64) scale(.5)"/>
+          <use href="#nk-pink-flower" transform="translate(180 46) rotate(18) scale(.4)"/>
+        </svg>
+        <svg class="mem-floral bl" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
           <use href="#nk-pink-flower" transform="translate(176 180) rotate(-10) scale(.5)"/>
           <use href="#nk-white-flower" transform="translate(56 196) scale(.34)"/>
         </svg>
