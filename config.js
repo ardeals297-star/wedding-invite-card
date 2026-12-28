@@ -32,7 +32,7 @@ window.INVITE_CONFIG = {
   venueAddress: "Sonai - Rahuri Rd, Sonai, Vanjarwade, Maharashtra 414105",
 
   // RSVP ki line: kab tak aur kis number par
-  rsvpLine: "Kindly RSVP by 15 March 2027  |  Aarav: +00 00000 00000",
+  rsvpLine: "Kindly RSVP by 15 March 2027  |  Ashapak Pathan: +91 90964 72379 · Altaf Pathan: +91 97634 59533 · Jamir Pathan: +91 96572 86182",
 
   // Invitation ka message (2-3 lines)
   invitationText: "Together with our families, we joyfully invite you to celebrate our wedding. Your presence would make our day complete.",
