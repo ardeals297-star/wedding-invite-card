@@ -150,6 +150,15 @@
     <p class="cover-hint">Tap the ribbon to open</p>
   </div>
 
+  <!-- CURTAIN: red velvet panels that part after the ribbon opens. app.js shows it; tap, click, or scroll to part it. -->
+  <div class="curtain" id="curtain" hidden role="button" tabindex="0" aria-label="Open the curtain">
+    <div class="curtain-valance" aria-hidden="true"></div>
+    <div class="curtain-panel left" aria-hidden="true"></div>
+    <div class="curtain-panel right" aria-hidden="true"></div>
+    <div class="curtain-pull" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div>
+    <p class="curtain-hint" aria-hidden="true">Tap to open</p>
+  </div>
+
   <main>
     <!-- SCREEN 2: Names, date and venue, with soft petals falling -->
     <section class="screen reveal" id="reveal" aria-labelledby="names">
@@ -253,12 +262,51 @@
       </div>
     </section>
 
+    <!-- SCREEN 4B: Details card with a soft floral border. Date, time, venue and RSVP come from config.js. -->
+    <section class="screen details-screen" id="details" aria-labelledby="dt-title">
+      <div class="dt-card">
+        <span class="dt-frame" aria-hidden="true"></span>
+        <svg class="dt-corner tl" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+        <svg class="dt-corner tr" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+        <svg class="dt-corner bl" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+        <svg class="dt-corner br" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+        <h2 class="title dt-title" id="dt-title">Details</h2>
+        <div class="rule" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#heart"/></svg><span></span></div>
+        <dl class="dt-list">
+          <div><dt>Date</dt><dd id="dt-when"></dd></div>
+          <div><dt>Time</dt><dd id="dt-time"></dd></div>
+          <div><dt>Venue</dt><dd id="dt-where"></dd></div>
+        </dl>
+        <p class="dt-directions"><a href="https://maps.app.goo.gl/SHh1g4v9xt3osVhz6" target="_blank" rel="noopener">Get directions</a></p>
+        <p class="dt-blessing">Your duas and your presence will make our day blessed. Ameen.</p>
+        <p class="dt-rsvp" id="dt-rsvp"></p>
+      </div>
+    </section>
+
     <!-- SCREEN 5: Save the date calendar -->
     <section class="screen save" id="save-the-date" aria-labelledby="save-title">
       <svg class="flourish bl deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
       <h2 class="title" id="save-title">Save the Date</h2>
       <div class="calendar" id="calendar"></div>
       <p class="save-names" id="save-names"></p>
+    </section>
+
+    <!-- SCREEN 6: Our Memories. The real couple photo in a floral frame, with a short Islamic caption. -->
+    <section class="screen memories" id="memories" aria-labelledby="mem-title">
+      <h2 class="title" id="mem-title">Our Memories</h2>
+      <div class="mem-frame" id="mem-photo-wrap">
+        <svg class="mem-floral tl" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-white-flower" transform="translate(64 64) scale(.5)"/>
+          <use href="#nk-pink-flower" transform="translate(180 46) rotate(18) scale(.4)"/>
+        </svg>
+        <svg class="mem-floral br" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#nk-pink-flower" transform="translate(176 180) rotate(-10) scale(.5)"/>
+          <use href="#nk-white-flower" transform="translate(56 196) scale(.34)"/>
+        </svg>
+        <img class="mem-photo" id="mem-photo" alt="Couple photo">
+      </div>
+      <p class="mem-caption">Alhamdulillah for every memory we share. May Allah keep our hearts close and our home full of barakah. Ameen.</p>
+      <p class="mem-names" id="mem-names"></p>
     </section>
 
     <footer class="foot">With love, <span id="foot-names"></span></footer>
