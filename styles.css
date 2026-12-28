@@ -959,6 +959,258 @@ main { position: relative; }
   object-fit: cover;
 }
 
+/* ---------- Curtain: red velvet panels that part after the ribbon opens ---------- */
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  background: #5b121d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.curtain:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+.curtain.gone { display: none; }
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.26) 0 10px, rgba(255, 255, 255, 0.07) 14px 20px, rgba(0, 0, 0, 0) 26px 38px),
+    linear-gradient(90deg, #5b121d 0%, #8c1f2e 28%, #a52a3a 50%, #8c1f2e 72%, #5b121d 100%);
+  transition: transform 1.6s var(--ease-in-out);
+  will-change: transform;
+}
+
+.curtain-panel.left {
+  left: 0;
+  box-shadow: inset -2px 0 0 rgba(241, 227, 204, 0.55), inset -18px 0 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.curtain-panel.right {
+  right: 0;
+  box-shadow: inset 2px 0 0 rgba(241, 227, 204, 0.55), inset 18px 0 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Top valance: the rod and drape across the top, which lifts away first */
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 13vh;
+  min-height: 84px;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 12px, rgba(255, 255, 255, 0.06) 16px 24px, rgba(0, 0, 0, 0) 30px 44px),
+    linear-gradient(180deg, #4a0f19 0%, #7a1c2a 100%);
+  border-bottom: 3px solid #d9b98a;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 1s var(--ease-in-out);
+}
+
+.curtain-pull {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 3;
+  width: 88px;
+  height: 88px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #f1e3cc;
+  background: radial-gradient(circle at 36% 30%, #d8687a 0, #a52a3a 36%, #6e1725 78%, #4a0f19 100%);
+  box-shadow:
+    inset 0 -5px 10px rgba(0, 0, 0, 0.3),
+    inset 0 3px 6px rgba(255, 200, 200, 0.25),
+    0 0 0 6px rgba(241, 227, 204, 0.3),
+    0 16px 30px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.4s ease;
+}
+
+.curtain-pull svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.curtain-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(46% + 64px);
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f1e3cc;
+  animation: hintPulse 2.4s var(--ease-in-out) infinite;
+  transition: opacity 0.4s ease;
+}
+
+/* Parting: the panels slide apart, the valance lifts, and the pull and hint fade out */
+.curtain.parting .curtain-panel.left { transform: translateX(-100%); }
+.curtain.parting .curtain-panel.right { transform: translateX(100%); }
+.curtain.parting .curtain-valance { transform: translateY(-100%); }
+.curtain.parting .curtain-pull,
+.curtain.parting .curtain-hint { opacity: 0; }
+.curtain.parting .curtain-hint { animation: none; }
+
+/* ---------- Details card: floral border, event facts from config.js ---------- */
+
+.details-screen { padding-top: 72px; padding-bottom: 72px; }
+
+.dt-card {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 44px 26px 40px;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 40%, #fffdf8 0%, #faf3ee 58%, #f0e1d8 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 0 40px rgba(120, 30, 40, 0.14),
+    0 22px 44px -22px rgba(70, 10, 20, 0.5);
+}
+
+.dt-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(150, 40, 55, 0.55);
+  outline: 1px solid rgba(150, 40, 55, 0.22);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+.dt-corner {
+  position: absolute;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
+  color: var(--accent-light);
+  overflow: visible;
+  pointer-events: none;
+}
+.dt-corner.tl { top: -26px; left: -26px; }
+.dt-corner.tr { top: -26px; right: -26px; transform: scaleX(-1); }
+.dt-corner.bl { bottom: -26px; left: -26px; transform: scaleY(-1); }
+.dt-corner.br { bottom: -26px; right: -26px; transform: rotate(180deg); }
+
+/* Text sits above the frame and the floral corners */
+.dt-card > :not(.dt-frame):not(.dt-corner) { position: relative; z-index: 2; }
+
+.dt-title { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+
+.dt-list {
+  margin: 0 0 18px;
+  display: grid;
+  gap: 12px;
+}
+.dt-list > div { display: flex; flex-direction: column; gap: 2px; }
+.dt-list dt {
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dt-list dd {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.dt-directions { margin: 0 0 14px; }
+.dt-directions a {
+  font-size: 1.02rem;
+  color: var(--accent-dark);
+  text-underline-offset: 3px;
+}
+
+.dt-blessing {
+  margin: 0 0 12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #4a2228;
+}
+
+.dt-rsvp {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Our Memories: the real couple photo in a floral frame ---------- */
+
+.memories { padding-top: 72px; padding-bottom: 60px; }
+
+.mem-frame {
+  position: relative;
+  width: min(78vw, 300px);
+  margin: 10px auto 26px;
+  padding: 9px;
+  background: #fffdf8;
+  box-shadow:
+    0 22px 40px -18px rgba(70, 10, 20, 0.5),
+    0 0 0 1px rgba(150, 40, 55, 0.3);
+}
+
+/* Florals sit behind the photo edge and only peek out around the frame */
+.mem-floral {
+  position: absolute;
+  z-index: 0;
+  width: 56%;
+  height: auto;
+  pointer-events: none;
+}
+.mem-floral.tl { top: -34px; left: -38px; }
+.mem-floral.br { bottom: -34px; right: -38px; }
+
+.mem-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.mem-caption {
+  max-width: 340px;
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: #4a2228;
+  text-wrap: balance;
+}
+
+.mem-names {
+  margin: 18px 0 0;
+  font-family: var(--script);
+  font-size: clamp(2.3rem, 10vw, 2.9rem);
+  line-height: 1.2;
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 20px rgba(var(--accent-rgb), 0.2);
+}
+.mem-names .amp { font-size: 0.9em; }
+
 /* ---------- Footer ---------- */
 
 .foot {
