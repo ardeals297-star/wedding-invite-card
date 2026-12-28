@@ -72,6 +72,285 @@ body.locked { overflow: hidden; height: 100%; }
   pointer-events: none;
 }
 
+/* ---------- Screen 0: double doors with ribbon and wax seal (opens first) ---------- */
+
+.doors-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(circle at 50% 42%, #fffafd 0%, rgba(255, 250, 253, 0) 46%),
+    radial-gradient(circle at 50% 80%, rgba(199, 150, 186, 0.38), rgba(199, 150, 186, 0) 62%),
+    linear-gradient(180deg, #f8e6f0 0%, #e4c5d9 60%, #cea5bf 100%);
+  transition: opacity 0.9s var(--ease-soft);
+}
+
+.doors-intro:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+.doors-intro.done { opacity: 0; pointer-events: none; }
+
+/* The stage gives both doors one shared perspective, so they swing into depth */
+.doors-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+/* Plain card behind the doors: monogram and date */
+.door-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(74vw, 300px);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #ffffff 0%, #fbf1f7 60%, #f5e4ef 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 30px 60px -18px rgba(var(--accent-rgb), 0.5);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.8s ease, transform 1.1s var(--ease-soft);
+}
+
+.door-card-corner {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  color: var(--accent);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.door-card-corner.tl { top: -20px; left: -20px; }
+.door-card-corner.br { bottom: -20px; right: -20px; transform: rotate(180deg); }
+
+.door-card-kicker {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.door-monogram {
+  margin: 0;
+  font-family: var(--script);
+  font-size: clamp(3.6rem, 19vw, 5rem);
+  line-height: 1.1;
+  color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 22px rgba(var(--accent-rgb), 0.2);
+}
+
+.door-date {
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Each door is a flat panel that swings open from its outer edge (rotateY).
+   backface-visibility hides it once it has turned past 90 degrees. */
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 28%, rgba(0, 0, 0, 0.1) 100%),
+    linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 45%, var(--accent-dark) 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.2);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.5s var(--ease-in-out);
+}
+
+/* Panel lines: a gold outer frame and a finer inner frame */
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid rgba(215, 183, 121, 0.7);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(255, 240, 215, 0.3);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: 0% 50%;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.door-vine {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 44px;
+  height: 76%;
+  transform: translateX(-50%);
+  overflow: visible;
+  color: var(--accent-light);
+  pointer-events: none;
+}
+
+.door-corner {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  color: var(--accent-light);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.door-left .door-corner.tl { top: -22px; left: -22px; }
+.door-left .door-corner.bl { bottom: -22px; left: -22px; transform: scaleY(-1); }
+.door-right .door-corner.tr { top: -22px; right: -22px; transform: scaleX(-1); }
+.door-right .door-corner.br { bottom: -22px; right: -22px; transform: scale(-1, -1); }
+
+/* Satin ribbon band across each door; the two halves meet at the seam */
+.door-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 17px);
+  height: 34px;
+  background: linear-gradient(180deg, #f6df9f 0%, var(--gold) 45%, var(--gold-dark) 100%);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.35);
+}
+
+/* Bow and wax seal sit on the seam and lift away when the doors open */
+.door-seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(56vw, 220px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-out);
+}
+
+.door-bow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.22));
+}
+
+.door-wax {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 50% 50%, var(--accent-light) 0%, var(--accent) 62%, var(--accent-dark) 100%);
+  box-shadow:
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2),
+    inset 0 3px 6px rgba(255, 255, 255, 0.25),
+    0 0 0 6px rgba(var(--accent-rgb), 0.14),
+    0 14px 26px -6px rgba(var(--accent-rgb), 0.7);
+  animation: sealPulse 3s var(--ease-in-out) infinite;
+}
+
+/* Embossed dashed ring, like the edge of real wax */
+.door-wax::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 240, 215, 0.7);
+  pointer-events: none;
+}
+
+.door-wax-mono {
+  font-family: var(--script);
+  font-size: 2.2rem;
+  line-height: 1;
+  padding-top: 4px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.door-hint {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: hintPulse 2.4s var(--ease-in-out) infinite;
+  transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+
+/* Tap: the wax cracks, the bow lifts, the doors swing open and the card shows */
+.doors-intro.breaking .door-wax { animation: waxCrack 0.42s var(--ease-out) forwards; }
+
+.doors-intro.open .door-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7) translateY(-30px);
+}
+
+.doors-intro.open .door-left { transform: rotateY(100deg); transition-delay: 0.2s; }
+.doors-intro.open .door-right { transform: rotateY(-100deg); transition-delay: 0.2s; }
+
+.doors-intro.open .door-card {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0.9s;
+}
+
+.doors-intro.open .door-hint {
+  animation: none;
+  opacity: 1;
+  color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
 /* ---------- Screen 1: cover with ribbon ---------- */
 
 .cover {
@@ -685,6 +964,14 @@ main { position: relative; }
 .foot span { color: var(--accent-dark); }
 
 /* ---------- Keyframes ---------- */
+
+@keyframes waxCrack {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(-50%, -50%) rotate(-6deg) scale(0.95); }
+  50% { transform: translate(-50%, -50%) rotate(5deg) scale(1.03); }
+  75% { transform: translate(-50%, -50%) rotate(-2deg) scale(0.98); }
+  100% { transform: translate(-50%, -50%) rotate(0deg) scale(1.02); }
+}
 
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
