@@ -43,5 +43,5 @@ window.INVITE_CONFIG = {
 
   // Main rang (hex code). Example: "#8e4f7c" (mauve), "#b5496b" (rose),
   // "#7a4e2d" (gold-brown). Website ke buttons aur lines isi rang mein honge.
-  accentColor: "#8e4f7c"
+  accentColor: "#8c1f2e"
 };

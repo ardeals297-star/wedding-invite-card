@@ -40,7 +40,7 @@
   }
 
   function applyAccent(hex) {
-    var base = hexToRgb(hex) || hexToRgb('#8e4f7c');
+    var base = hexToRgb(hex) || hexToRgb('#8c1f2e');
     var light = mixRgb(base, [255, 255, 255], 0.4);
     var dark = mixRgb(base, [0, 0, 0], 0.35);
     var root = document.documentElement.style;
