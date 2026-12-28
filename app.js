@@ -174,8 +174,75 @@
   var reveal = $('reveal');
   var opened = false;
 
+  // ---------- Intro: double doors open first, then the cover below ----------
+  var intro = $('doors-intro');
+  var introDone = false;
+  var doorsOpened = false;
+  var introTimer = null;
+  var autoTimer = null;
+
+  // Monogram from the names: "Sahil & Naziya" becomes "S & N"
+  var initials = String(names || '').split('&').map(function (part) {
+    return part.trim().charAt(0).toUpperCase();
+  }).filter(Boolean);
+  if (initials.length) {
+    $('door-mono-card').textContent = initials.join(' & ');
+    $('door-mono-seal').textContent = initials.join('&');
+  }
+
+  // Date as "10 · 01 · 27" (day · month · year), from weddingDate in config.js
+  if (parsed) {
+    $('door-date').textContent = ('0' + parsed.d).slice(-2) + ' · ' +
+      ('0' + (parsed.m + 1)).slice(-2) + ' · ' + String(parsed.y).slice(-2);
+  } else {
+    $('door-date').hidden = true;
+  }
+
+  // The cover underneath cannot be reached until the doors have opened
+  cover.setAttribute('inert', '');
+
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    clearTimeout(introTimer);
+    clearTimeout(autoTimer);
+    intro.classList.add('done');
+    setTimeout(function () {
+      intro.hidden = true;
+      cover.removeAttribute('inert');
+    }, 1000);
+  }
+
+  function openDoors() {
+    if (doorsOpened) return;
+    doorsOpened = true;
+    clearTimeout(autoTimer);
+    intro.classList.add('breaking'); // wax cracks first
+    setTimeout(function () {
+      intro.classList.remove('breaking');
+      intro.classList.add('open');
+      $('door-hint').textContent = 'Tap to continue';
+    }, 420);
+    introTimer = setTimeout(finishIntro, 3800);
+  }
+
+  function advanceIntro() {
+    if (!doorsOpened) openDoors();
+    else if (intro.classList.contains('open')) finishIntro();
+  }
+
+  intro.addEventListener('click', advanceIntro);
+  intro.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      advanceIntro();
+    }
+  });
+  // Opens by itself after a short wait if nobody taps
+  autoTimer = setTimeout(openDoors, 4200);
+
   function openCover() {
-    if (opened) return;
+    if (opened || !introDone) return;
     opened = true;
     cover.classList.add('opening');
     setTimeout(function () {
