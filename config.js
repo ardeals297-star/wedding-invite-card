@@ -23,7 +23,7 @@ window.INVITE_CONFIG = {
   weddingDate: "2027-01-10",
 
   // Time, jaise "7:00 PM onwards" ya "Baraat 11:00 AM"
-  time: "7:00 PM onwards",
+  time: "12:30 PM onwards",
 
   // Venue (jagah ka naam)
   venue: "The Grand Garden Banquet",
