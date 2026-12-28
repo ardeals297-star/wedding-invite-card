@@ -205,6 +205,25 @@
     nkPhotoWrap.hidden = true;
   }
 
+  // ---------- Details card and Our Memories: same data as the rest of the page ----------
+  setText($('dt-when'), parsed ? longDate(parsed) : '', 'To be announced');
+  setText($('dt-time'), CFG.time, 'To be announced');
+  setText($('dt-where'), where.join(', '), 'To be announced');
+  setText($('dt-rsvp'), CFG.rsvpLine, '');
+
+  renderNames($('mem-names'), names);
+
+  // The real couple photo, shown as it is; the frame hides if the file is missing
+  var memWrap = $('mem-photo-wrap');
+  var memPhoto = $('mem-photo');
+  if (CFG.coverPhoto && String(CFG.coverPhoto).trim()) {
+    memPhoto.alt = (names ? 'Photo of ' + String(names).replace(/&/g, 'and') : 'Couple photo');
+    memPhoto.addEventListener('error', function () { memWrap.hidden = true; });
+    memPhoto.src = String(CFG.coverPhoto).trim();
+  } else {
+    memWrap.hidden = true;
+  }
+
   // ---------- Screen 1: cover opens on tap, click, Enter, or scroll ----------
   var cover = $('cover');
   var reveal = $('reveal');
@@ -270,6 +289,34 @@
   // Opens by itself shortly after load, as in the reference design
   setTimeout(openIntro, 1800);
 
+  // ---------- Curtain: red velvet panels part to reveal the invitation ----------
+  var curtain = $('curtain');
+  var curtainParted = false;
+
+  function partCurtain() {
+    if (curtainParted) return;
+    curtainParted = true;
+    curtain.classList.add('parting');
+    setTimeout(function () { curtain.classList.add('gone'); }, 1800);
+  }
+
+  // Shown once the ribbon cover has lifted; tap, Enter, scroll or ArrowDown parts it
+  function showCurtain() {
+    curtain.hidden = false;
+    curtain.addEventListener('click', partCurtain);
+    curtain.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        partCurtain();
+      }
+    });
+    window.addEventListener('wheel', partCurtain, { passive: true });
+    window.addEventListener('touchmove', partCurtain, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') partCurtain();
+    });
+  }
+
   function openCover() {
     if (opened || !introDone) return;
     opened = true;
@@ -278,6 +325,7 @@
       document.body.classList.remove('locked');
       cover.classList.add('lift');
       reveal.classList.add('in');
+      showCurtain();
     }, 850);
     setTimeout(function () {
       cover.classList.add('gone');
