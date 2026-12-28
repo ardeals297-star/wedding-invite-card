@@ -169,77 +169,106 @@
     photo.hidden = false;
   }
 
+  // ---------- Nikah card: names, date and the real couple photo ----------
+  // Names "Sahil & Naziya" are shown as "Sahil [heart] Naziya"
+  function renderNikahNames(target, value) {
+    target.textContent = '';
+    var parts = String(value || '').split('&').map(function (p) { return p.trim(); }).filter(Boolean);
+    parts.forEach(function (part, i) {
+      if (i > 0) {
+        var heart = svgHeart();
+        heart.setAttribute('class', 'nk-heart');
+        target.appendChild(document.createTextNode(' '));
+        target.appendChild(heart);
+        target.appendChild(document.createTextNode(' '));
+      }
+      target.appendChild(document.createTextNode(part));
+    });
+  }
+  renderNikahNames($('nk-names'), names);
+
+  // Date as "10 · 01 · 2027" (day · month · year)
+  if (parsed) {
+    setText($('nk-date'), ('0' + parsed.d).slice(-2) + ' · ' + ('0' + (parsed.m + 1)).slice(-2) + ' · ' + parsed.y);
+  } else {
+    $('nk-date').hidden = true;
+  }
+
+  // The photo is shown as it is (no filter); the frame hides if the file is missing
+  var nkPhotoWrap = $('nk-photo-wrap');
+  var nkPhoto = $('nk-photo');
+  if (CFG.coverPhoto && String(CFG.coverPhoto).trim()) {
+    nkPhoto.alt = 'Couple photo';
+    nkPhoto.addEventListener('error', function () { nkPhotoWrap.hidden = true; });
+    nkPhoto.src = String(CFG.coverPhoto).trim();
+  } else {
+    nkPhotoWrap.hidden = true;
+  }
+
   // ---------- Screen 1: cover opens on tap, click, Enter, or scroll ----------
   var cover = $('cover');
   var reveal = $('reveal');
   var opened = false;
 
-  // ---------- Intro: double doors open first, then the cover below ----------
+  // ---------- Opening: the reference door design, shown first on load ----------
   var intro = $('doors-intro');
+  var scene = $('scene');
+  var tap = $('tap');
   var introDone = false;
-  var doorsOpened = false;
   var introTimer = null;
-  var autoTimer = null;
 
-  // Monogram from the names: "Sahil & Naziya" becomes "S & N"
-  var initials = String(names || '').split('&').map(function (part) {
+  // Monogram from the names: "Sahil & Naziya" becomes "SN"
+  var monogram = String(names || '').split('&').map(function (part) {
     return part.trim().charAt(0).toUpperCase();
-  }).filter(Boolean);
-  if (initials.length) {
-    $('door-mono-card').textContent = initials.join(' & ');
-    $('door-mono-seal').textContent = initials.join('&');
-  }
+  }).filter(Boolean).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-monogram]'), function (node) {
+    setText(node, monogram, 'SN');
+  });
 
   // Date as "10 · 01 · 27" (day · month · year), from weddingDate in config.js
-  if (parsed) {
-    $('door-date').textContent = ('0' + parsed.d).slice(-2) + ' · ' +
-      ('0' + (parsed.m + 1)).slice(-2) + ' · ' + String(parsed.y).slice(-2);
-  } else {
-    $('door-date').hidden = true;
-  }
+  var shortDate = parsed
+    ? ('0' + parsed.d).slice(-2) + ' · ' + ('0' + (parsed.m + 1)).slice(-2) + ' · ' + String(parsed.y).slice(-2)
+    : '';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-intro-date]'), function (node) {
+    node.textContent = shortDate;
+  });
 
-  // The cover underneath cannot be reached until the doors have opened
+  // The cover underneath cannot be reached until the opening is done
   cover.setAttribute('inert', '');
 
   function finishIntro() {
     if (introDone) return;
     introDone = true;
     clearTimeout(introTimer);
-    clearTimeout(autoTimer);
     intro.classList.add('done');
     setTimeout(function () {
       intro.hidden = true;
       cover.removeAttribute('inert');
-    }, 1000);
+    }, 850);
   }
 
-  function openDoors() {
-    if (doorsOpened) return;
-    doorsOpened = true;
-    clearTimeout(autoTimer);
-    intro.classList.add('breaking'); // wax cracks first
-    setTimeout(function () {
-      intro.classList.remove('breaking');
-      intro.classList.add('open');
-      $('door-hint').textContent = 'Tap to continue';
-    }, 420);
-    introTimer = setTimeout(finishIntro, 3800);
+  // Doors swing open and the card shows; after a short hold the cover is ready
+  function openIntro() {
+    if (introDone || scene.classList.contains('open')) return;
+    scene.classList.add('open');
+    tap.style.display = 'none';
+    introTimer = setTimeout(finishIntro, 4000);
   }
 
   function advanceIntro() {
-    if (!doorsOpened) openDoors();
-    else if (intro.classList.contains('open')) finishIntro();
+    if (scene.classList.contains('open')) finishIntro();
+    else openIntro();
   }
 
-  intro.addEventListener('click', advanceIntro);
-  intro.addEventListener('keydown', function (e) {
+  scene.addEventListener('click', advanceIntro);
+  scene.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       advanceIntro();
     }
   });
-  // Opens by itself after a short wait if nobody taps
-  autoTimer = setTimeout(openDoors, 4200);
+  // Opens by itself shortly after load, as in the reference design
+  setTimeout(openIntro, 1800);
 
   function openCover() {
     if (opened || !introDone) return;
