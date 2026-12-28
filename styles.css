@@ -706,6 +706,14 @@ main { position: relative; }
   overflow-wrap: anywhere;
 }
 
+.directions { margin: 14px 0 0; text-align: center; }
+
+.directions a {
+  font-size: 1.02rem;
+  color: var(--accent-dark);
+  text-underline-offset: 3px;
+}
+
 /* ---------- Screen 5: save the date calendar ---------- */
 
 .calendar {

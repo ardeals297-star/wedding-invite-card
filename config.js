@@ -26,10 +26,10 @@ window.INVITE_CONFIG = {
   time: "12:30 PM onwards",
 
   // Venue (jagah ka naam)
-  venue: "The Grand Garden Banquet",
+  venue: "Kalyanam Lawns",
 
   // Venue ka address (chhota rakhein)
-  venueAddress: "Sector 12, Your City",
+  venueAddress: "Sonai - Rahuri Rd, Sonai, Vanjarwade, Maharashtra 414105",
 
   // RSVP ki line: kab tak aur kis number par
   rsvpLine: "Kindly RSVP by 15 March 2027  |  Aarav: +00 00000 00000",
